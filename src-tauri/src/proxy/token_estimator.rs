@@ -253,14 +253,7 @@ fn is_url_delim(ch: char) -> bool {
     )
 }
 
+// 单元测试拆到独立文件，使用 `#[path]` 以保持 `.test.rs` 命名约定。
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn estimate_tokens_for_claude_uses_heuristic() {
-        let tokens = estimate_text_tokens(Some("claude-3-opus"), "a");
-        // Claude word multiplier 1.13 -> ceil => 2
-        assert_eq!(tokens, 2);
-    }
-}
+#[path = "token_estimator.test.rs"]
+mod tests;
